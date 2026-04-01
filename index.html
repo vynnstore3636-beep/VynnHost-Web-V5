@@ -1,0 +1,183 @@
+.nav-card i { font-size: 22px; width: 40px; color: var(--neon-cyan); filter: drop-shadow(0 0 5px var(--neon-cyan)); }
+
+        .nav-card span { flex: 1; font-weight: 600; }
+
+        
+
+        .promo-card { border: 2px solid var(--laser-red); background: rgba(255, 0, 60, 0.05); }
+
+        .promo-card i { color: var(--laser-red); filter: drop-shadow(0 0 5px var(--laser-red)); }
+
+        .price-tag { background: var(--laser-red); padding: 3px 10px; border-radius: 5px; font-size: 12px; font-weight: bold; }
+
+        .footer { text-align: center; margin-top: 50px; font-size: 10px; color: #444; letter-spacing: 2px; }
+
+        @keyframes spin { from {transform: rotate(0deg);} to {transform: rotate(360deg);} }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div id="canvas-stars"></div>
+
+    <audio id="bgMusic" loop>
+
+        <source src="https://files.catbox.moe/ul1rh5.mp3" type="audio/mpeg">
+
+    </audio>
+
+    <div class="container">
+
+        <div class="profile-box">
+
+            <div class="avatar-glow"></div>
+
+            <h1>VYNNHOST PRO</h1>
+
+            <p>Authorized Hosting Station 0.3.6</p>
+
+        </div>
+
+        <div class="music-player" onclick="toggleMusic()">
+
+            <i class="fa-solid fa-compact-disc" id="musicIcon"></i>
+
+            <span id="musicStatus">TAP TO PLAY SOUNDTRACK 😈</span>
+
+        </div>
+
+        <div class="section-label">Flash Sale / Promo</div>
+
+        <a href="https://wa.me/6285134770776?text=Halo+VynnHost+order+Flash+Sale" class="nav-card promo-card">
+
+            <i class="fa-solid fa-atom"></i>
+
+            <span>Ptero Panel 2GB</span>
+
+            <div class="price-tag">Rp 1.500</div>
+
+        </a>
+
+        <div class="section-label">Systems & Infrastructure</div>
+
+        <a href="#" class="nav-card">
+
+            <i class="fa-solid fa-microchip"></i>
+
+            <span>Sewa VPS Ubuntu (Fast)</span>
+
+        </a>
+
+        <a href="#" class="nav-card">
+
+            <i class="fa-solid fa-robot"></i>
+
+            <span>WhatsApp Bot Automation</span>
+
+        </a>
+
+        <a href="#" class="nav-card">
+
+            <i class="fa-solid fa-id-card"></i>
+
+            <span>Beli Nomor OTP Virtual</span>
+
+        </a>
+
+        <div class="section-label">Command Center</div>
+
+        <a href="https://wa.me/6285134770776" class="nav-card">
+
+            <i class="fa-brands fa-whatsapp"></i>
+
+            <span>Direct Admin (WA)</span>
+
+        </a>
+
+        <a href="https://t.me/VynnHost" class="nav-card">
+
+            <i class="fa-brands fa-telegram"></i>
+
+            <span>Join Satellite (Telegram)</span>
+
+        </a>
+
+        <div class="footer">
+
+            SYSTEM STATUS: OPERATIONAL<br>
+
+            © 2026 VYNNHOST PROTOCOL
+
+        </div>
+
+    </div>
+
+    <script>
+
+        // MUSIC CONTROL
+
+        const music = document.getElementById("bgMusic");
+
+        const status = document.getElementById("musicStatus");
+
+        function toggleMusic() {
+
+            if (music.paused) {
+
+                music.play();
+
+                status.innerText = "MUSIC: PLAYING (VYNN VIBE)";
+
+            } else {
+
+                music.pause();
+
+                status.innerText = "MUSIC: PAUSED";
+
+            }
+
+        }
+
+        // BINTANG JATUH & BACKGROUND BINTANG
+
+        const canvas = document.getElementById('canvas-stars');
+
+        function createStars() {
+
+            for(let i=0; i<100; i++) {
+
+                const star = document.createElement('div');
+
+                star.style.position = 'absolute';
+
+                star.style.width = Math.random() * 3 + 'px';
+
+                star.style.height = star.style.width;
+
+                star.style.background = '#fff';
+
+                star.style.borderRadius = '50%';
+
+                star.style.top = Math.random() * 100 + '%';
+
+                star.style.left = Math.random() * 100 + '%';
+
+                star.style.opacity = Math.random();
+
+                star.style.boxShadow = '0 0 10px #fff';
+
+                canvas.appendChild(star);
+
+            }
+
+        }
+
+        createStars();
+
+    </script>
+
+</body>
+
+</html>
